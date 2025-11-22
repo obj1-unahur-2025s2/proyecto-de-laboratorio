@@ -1,0 +1,97 @@
+import investigadores.*
+import areas-y-roles.*
+import proyectos.*
+
+// completar
+describe "Tests" {
+    // Creación de instancias
+    // Checkpoint 1
+
+    const genetica = new AreaCientifica(
+        nombre = "Genética",
+        esEstrategica = false
+    )
+
+    const proyectoDeInvestigacion = new ProyectoDeInvestigacion(
+            duracion = 4,
+            presupuestoBase = 5000,
+            investigadoresAsociados = #{jefe, asistente},
+            areaCientifica = genetica,
+            experimentos = ["Exp1", "Exp2", "Exp3", "Exp4"]
+    )
+
+    const informatica = new AreaCientifica(
+        nombre = "Informática",
+        esEstrategica = true
+    )
+
+    const proyectoDeAplicacion = new ProyectoDeAplicacion(
+        duracion = 6,
+        presupuestoBase = 50000,
+        investigadoresAsociados = #{coordinador1, coordinador2, asistente},
+        areaCientifica = informatica,
+        cantidadDeColaboradores = 3
+    )
+
+    const coordinador1 = new Investigador(
+        cantidadDeProyectosDirigidos = 5,
+        aniosDeExperiencia = 3,
+        tieneEstudiosDePosgrado = true,
+        rol = coordinadorTecnico
+    )
+
+    // Checkpoint 2
+    const jefe = new Investigador(
+        cantidadDeProyectosDirigidos = 6,
+        aniosDeExperiencia = 5,
+        tieneEstudiosDePosgrado = true,
+        rol = jefeDeLaboratorio
+    )
+
+    const coordinador2 = new Investigador(
+        cantidadDeProyectosDirigidos = 7,
+        aniosDeExperiencia = 2,
+        tieneEstudiosDePosgrado = true,
+        rol = coordinadorTecnico
+    )
+
+    const asistente = new Investigador(
+        cantidadDeProyectosDirigidos = 8,
+        aniosDeExperiencia = 2,
+        tieneEstudiosDePosgrado = false,
+        rol = asistenteCientifico
+    )
+
+
+    // Test del checkpoint 1
+    test "Un proyecto de investigación de 4 meses de duración con $5000 de costo base, con un jefe de laboratorio y un asistente científico asociados, del área de Genética que no es estratégica y 4 experimentos incluídos NO es prioritario." {
+        assert.notThat(proyectoDeInvestigacion.esPrioritario())
+    }
+
+    test "Un proyecto de aplicación de 6 meses, un costo base de $50000, 3 colaboradores externos, dos coordinadores técnicos y un asistente científico asociados, del área de Informática que es estratégica es un proyecto prioritario." {
+        assert.that(proyectoDeAplicacion.esPrioritario())
+    }
+
+    test "El mismo proyecto de aplicación, pero del área de Nutrición la cual no es estratégica NO es prioritario." {
+        const nutricion = new AreaCientifica(
+            nombre = "Nutrición",
+            esEstrategica = false
+        )
+        proyectoDeAplicacion.areaCientifica(nutricion)
+
+        assert.notThat(proyectoDeAplicacion.esPrioritario())
+    }
+
+    // Test del checkpoint 2
+    test "Un jefe de laboratorio con 6 proyectos dirigidos, 5 años de experiencia y estudios superiores es considerado altamente calificado" {
+        assert.that(jefe.estaAltamenteCalificado())
+    }
+
+    test "Un coordinador técnico con 7 proyectos dirigidos, estudios de posgrado, pero solo 2 años de experiencia no es considerado altamente calificado." {
+        assert.notThat(coordinador2.estaAltamenteCalificado())
+    }
+
+    test "Un asistente científico con 8 proyectos dirigidos, sin estudios de posgrado y 2 años de experiencia es considerado altamente calificado." {
+        assert.that(asistente.estaAltamenteCalificado())
+    }
+}
